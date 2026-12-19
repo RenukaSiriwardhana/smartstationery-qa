@@ -1,8 +1,8 @@
 import os
 import pytest
 from dotenv import load_dotenv
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
+from pages.login_page import LoginPage
 
 load_dotenv()
 
@@ -18,18 +18,8 @@ def page():
 
 @pytest.fixture(scope="function")
 def logged_in_page(page):
-    page.goto(LOGIN_URL, wait_until="domcontentloaded")
-
-    login = page.locator("input[name='login']")
-    login.wait_for(state="visible", timeout=15000)
-    login.fill(os.getenv("ODOO_EMAIL"))
-
-    password = page.locator("input[name='password']")
-    password.fill(os.getenv("ODOO_PASSWORD"))
-    password.press("Enter")
-
-    page.wait_for_function(
-        "() => !location.pathname.includes('/web/login')",
-        timeout=15000,
-    )
+    login_page = LoginPage(page)
+    login_page.goto(LOGIN_URL)
+    login_page.login(os.getenv("ODOO_EMAIL"), os.getenv("ODOO_PASSWORD"))
+    login_page.wait_for_login()
     yield page
