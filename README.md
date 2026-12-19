@@ -54,6 +54,15 @@ Test Cases: TC-001 to TC-005 (Jira)
 
 Bug Reports: BUG-001, BUG-002 (Jira)
 
-🔗 Jira Board
-SmartStationery QA Board
+⚙️ CI/CD Pipeline
+GitHub Actions runs all tests on every push to main.
+
+Headless mode is enabled automatically in CI (CI=true).
+
+Workflow file: .github/workflows/ci.yml
+
+🔗 Links
+Jira Board: SmartStationery QA Board
+
+GitHub Repo: smartstationery-qa
 
