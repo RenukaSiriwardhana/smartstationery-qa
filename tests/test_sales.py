@@ -8,7 +8,7 @@ def test_create_sales_order(logged_in_page):
     sales.save()
     sales.confirm()
     print("✅ Sales Order Test Passed!")
-def test_invoice_total_tax(logged_in_page):
+def test_bug001_invoice_tax_confirmed(logged_in_page):
     sales = SalesPage(logged_in_page)
     sales.goto_new_quotation()
     sales.select_customer("test customer")
