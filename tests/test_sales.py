@@ -22,4 +22,4 @@ def test_invoice_total_tax(logged_in_page):
     print(f"Invoice Total: {total}")
 
     assert "1,180" in total
-    print("✅ BUG-001 confirmed: Invoice total is 1180 (18% tax)")
+    print("✅BUG-001 confirmed: Invoice total is 1180 (18% tax)")
