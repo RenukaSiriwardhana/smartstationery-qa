@@ -11,7 +11,8 @@ LOGIN_URL = "https://smartstationeryrs.odoo.com/web/login"
 @pytest.fixture(scope="function")
 def page():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        headless = os.getenv("CI") == "true"
+        browser = p.chromium.launch(headless=headless)
         page = browser.new_page()
         yield page
         browser.close()
