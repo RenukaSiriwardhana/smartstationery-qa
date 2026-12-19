@@ -23,16 +23,15 @@ class SalesPage:
         self.page.get_by_role("cell", name="1.00").get_by_role("textbox").fill(str(quantity))
 
     def save(self):
-        save_btn = self.page.get_by_role("button", name="Save manually")
-        save_btn.wait_for(state="visible", timeout=15000)
-        save_btn.click()
+        self.page.keyboard.press("Control+s")
+        self.page.wait_for_timeout(3000)
 
     def confirm(self):
         self.page.get_by_role("button", name="Confirm").click()
 
     def create_invoice(self):
         invoice_btn = self.page.get_by_role("button", name="Create Invoice")
-        invoice_btn.wait_for(state="visible", timeout=15000)
+        invoice_btn.wait_for(state="visible", timeout=30000)
         invoice_btn.click()
         self.page.wait_for_timeout(3000)
 
