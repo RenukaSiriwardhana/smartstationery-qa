@@ -8,3 +8,18 @@ def test_create_sales_order(logged_in_page):
     sales.save()
     sales.confirm()
     print("✅ Sales Order Test Passed!")
+def test_invoice_total_tax(logged_in_page):
+    sales = SalesPage(logged_in_page)
+    sales.goto_new_quotation()
+    sales.select_customer("test customer")
+    sales.add_product("Blue Pen", 10)
+    sales.save()
+    sales.confirm()
+    sales.create_invoice()
+    sales.save()
+
+    total = sales.get_invoice_total()
+    print(f"Invoice Total: {total}")
+
+    assert "1,180" in total
+    print("✅ BUG-001 confirmed: Invoice total is 1180 (18% tax)")

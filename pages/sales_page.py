@@ -27,3 +27,11 @@ class SalesPage:
 
     def confirm(self):
         self.page.get_by_role("button", name="Confirm").click()
+
+    def create_invoice(self):
+        self.page.get_by_role("button", name="Create Invoice").click()
+        self.page.wait_for_timeout(2000)
+
+    def get_invoice_total(self):
+        # Invoice to get the total
+        return self.page.locator("span[name='amount_total']").inner_text()
